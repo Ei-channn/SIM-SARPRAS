@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,23 +7,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->enum('role', [
+                'admin',
+                'siswa'
+            ])->default('siswa');
+
+            $table->string('nis', 20)->nullable()->unique();
+            $table->string('kelas', 20)->nullable();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            $table->dropUnique(['nis']);
+            $table->dropColumn(['role', 'nis', 'kelas']);
         });
     }
 };

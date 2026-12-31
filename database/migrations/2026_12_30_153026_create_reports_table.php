@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,20 +7,37 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->restrictOnDelete();
+
+            $table->foreignId('category_id')
+                ->constrained('categories')
+                ->restrictOnDelete();
+
+            $table->string('judul', 150);
+            $table->text('deskripsi');
+            $table->string('lokasi', 150);
+
+            $table->enum('status', [
+                'Menunggu',
+                'Proses',
+                'Selesai'
+            ])->default('Menunggu');
+
+            $table->timestamp('resolved_at')->nullable();
+
             $table->timestamps();
+
+            $table->index(['status', 'created_at']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('reports');
